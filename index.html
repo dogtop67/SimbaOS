@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SimbaOS</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- BOOT -->
+<div id="boot">
+  <div class="boot-logo">
+    <svg width="90" height="90" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb347"/>
+          <stop offset="1" stop-color="#e87a2f"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 35 L28 15 L42 30 Z" fill="url(#fur)"/>
+      <path d="M80 35 L72 15 L58 30 Z" fill="url(#fur)"/>
+      <path d="M25 30 L30 20 L38 28 Z" fill="#ffc98a"/>
+      <path d="M75 30 L70 20 L62 28 Z" fill="#ffc98a"/>
+      <ellipse cx="50" cy="55" rx="32" ry="30" fill="url(#fur)"/>
+      <path d="M30 40 Q35 45 32 52" stroke="#b85a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M70 40 Q65 45 68 52" stroke="#b85a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 30 L48 38 M50 30 L52 38" stroke="#b85a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="65" rx="14" ry="10" fill="#ffe0b8"/>
+      <ellipse cx="40" cy="52" rx="4" ry="5" fill="#2a1a0a"/>
+      <ellipse cx="60" cy="52" rx="4" ry="5" fill="#2a1a0a"/>
+      <circle cx="41" cy="50" r="1.5" fill="#fff"/>
+      <circle cx="61" cy="50" r="1.5" fill="#fff"/>
+      <path d="M47 62 L53 62 L50 66 Z" fill="#d9534f"/>
+      <path d="M50 66 Q47 70 44 68 M50 66 Q53 70 56 68" stroke="#6b3010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <line x1="30" y1="62" x2="40" y2="64" stroke="#6b3010" stroke-width="0.8"/>
+      <line x1="30" y1="66" x2="40" y2="66" stroke="#6b3010" stroke-width="0.8"/>
+      <line x1="70" y1="62" x2="60" y2="64" stroke="#6b3010" stroke-width="0.8"/>
+      <line x1="70" y1="66" x2="60" y2="66" stroke="#6b3010" stroke-width="0.8"/>
+    </svg>
+  </div>
+  <div class="boot-title">SimbaOS</div>
+  <div class="boot-sub">MEOW EDITION</div>
+  <div class="boot-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- LOCK -->
+<div id="lock">
+  <div class="lock-time" id="lockTime">00:00</div>
+  <div class="lock-date" id="lockDate">—</div>
+  <div class="lock-hint">⬆ Натисніть, щоб розблокувати</div>
+</div>
+
+<!-- OS -->
+<div id="os">
+  <!-- DESKTOP VIEW -->
+  <div class="desktop-view" id="desktopView">
+    <div class="desktop-icons" id="desktopIcons"></div>
+    <div class="taskbar">
+      <div class="start-btn" id="startBtn" title="Пуск">
+        <svg viewBox="0 0 100 100">
+          <path d="M20 35 L28 15 L42 30 Z" fill="#fff"/>
+          <path d="M80 35 L72 15 L58 30 Z" fill="#fff"/>
+          <ellipse cx="50" cy="55" rx="32" ry="30" fill="#fff"/>
+          <ellipse cx="40" cy="52" rx="3" ry="4" fill="#c94a1a"/>
+          <ellipse cx="60" cy="52" rx="3" ry="4" fill="#c94a1a"/>
+          <path d="M47 62 L53 62 L50 66 Z" fill="#c94a1a"/>
+        </svg>
+      </div>
+      <div class="taskbar-apps" id="taskbarApps"></div>
+      <div class="taskbar-clock" id="taskbarClock">
+        <div id="tbTime">00:00</div>
+        <div id="tbDate" style="font-size:10px;opacity:0.7;">—</div>
+      </div>
+    </div>
+    <div class="start-menu" id="startMenu">
+      <input type="text" class="start-search" placeholder="🔍 Пошук додатків..." id="startSearch">
+      <div class="start-section-title">Усі додатки</div>
+      <div class="start-apps" id="startApps"></div>
+      <div class="start-footer">
+        <div class="start-avatar">🐱</div>
+        <div class="start-user">Сімба</div>
+        <div class="start-power" id="powerBtn" title="Вимкнути">⏻</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE VIEW -->
+  <div class="mobile-view" id="mobileView">
+    <div class="status-bar" id="statusBar">
+      <span id="mStatusTime">00:00</span>
+      <div class="sb-right">
+        <span>📶</span><span>📡</span><span>🔋 87%</span>
+      </div>
+    </div>
+    <div class="mobile-clock-widget">
+      <div class="mcw-avatar">🐱</div>
+      <div class="mcw-info">
+        <div class="mcw-greeting" id="mGreeting">Привіт, Сімба!</div>
+        <div class="mcw-time" id="mTime">00:00</div>
+      </div>
+    </div>
+    <div class="mobile-apps" id="mobileApps"></div>
+    <div class="dock" id="dock"></div>
+    <div class="nav-bar">
+      <div class="nav-btn" id="navBack">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
+      </div>
+      <div class="nav-btn" id="navHome">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      </div>
+      <div class="nav-btn" id="navRecent">
+        <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" rx="2"/></svg>
+      </div>
+    </div>
+    <div class="notif-shade" id="notifShade">
+      <div class="qs-grid">
+        <div class="qs-tile active"><div class="qs-ico">📶</div>Wi-Fi</div>
+        <div class="qs-tile active"><div class="qs-ico">📡</div>Дані</div>
+        <div class="qs-tile"><div class="qs-ico">🔵</div>Bluetooth</div>
+        <div class="qs-tile"><div class="qs-ico">✈️</div>Політ</div>
+        <div class="qs-tile active"><div class="qs-ico">🔔</div>Звук</div>
+        <div class="qs-tile"><div class="qs-ico">🔄</div>Поворот</div>
+        <div class="qs-tile"><div class="qs-ico">🔦</div>Ліхтар</div>
+        <div class="qs-tile"><div class="qs-ico">🌙</div>Не турб.</div>
+      </div>
+      <div class="brightness-slider"><div class="brightness-fill"></div></div>
+      <div class="notif-list">
+        <div class="notif">
+          <div class="notif-ico">🐱</div>
+          <div class="notif-body">
+            <div class="notif-title">Сімба</div>
+            <div class="notif-text">Мяу! Ласкаво просимо в SimbaOS 🐾</div>
+          </div>
+        </div>
+        <div class="notif">
+          <div class="notif-ico">🎉</div>
+          <div class="notif-body">
+            <div class="notif-title">Оновлення системи</div>
+            <div class="notif-text">SimbaOS v2.0 Meow Edition готова</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-app-screen" id="mobileAppScreen">
+      <div class="mas-header">
+        <div class="mh-back" id="masBack">←</div>
+        <div class="mh-title" id="masTitle">Додаток</div>
+      </div>
+      <div class="mas-body" id="masBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
